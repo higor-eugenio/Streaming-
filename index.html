@@ -1,0 +1,66 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14213d"><title>Minha Sala</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#14213d;--card:#1f3158;--text:#f4f7ff;--soft:#a9b7d6;--on:#ffd166}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top) 16px calc(32px + env(safe-area-inset-bottom));max-width:1100px;margin:auto}
+h1{font-size:2rem;padding:20px 0 12px;letter-spacing:-.02em}
+button,input,select{font:inherit;border:0;border-radius:10px;padding:11px 14px;background:var(--card);color:var(--text)}
+button{cursor:pointer}.main{background:var(--on);color:#14213d;font-weight:700}
+:focus-visible{outline:3px solid var(--on)}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px}
+#now{padding:8px 0;color:var(--soft);min-height:40px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.bar input{flex:1;min-width:160px}
+[aria-pressed=true]{background:var(--text);color:var(--bg)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:8px}
+.item{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.cover{aspect-ratio:16/10;border-radius:0;font-size:2.4rem;font-weight:800;background:#2c4475;background-size:cover;background-position:center}
+.item p{padding:8px 10px 0;overflow-wrap:anywhere}.acts{display:flex;justify-content:space-between}
+.acts button{background:none;color:var(--soft)}
+dialog{background:var(--bg);color:var(--text);border:1px solid var(--card);border-radius:16px;width:min(420px,92vw);margin:auto;padding:20px}
+dialog input,dialog select{width:100%;margin-bottom:10px}
+</style></head><body>
+<h1>Minha Sala</h1>
+<video id="v" controls playsinline></video>
+<p id="now">Escolha um item para assistir.</p>
+<div class="bar"><input id="q" placeholder="Buscar" aria-label="Buscar"><button class="main" id="add">Adicionar link</button></div>
+<div class="bar" id="tabs"></div><div id="list"></div>
+<dialog id="d"><form method="dialog" id="f">
+<input name="n" placeholder="Nome" required>
+<input name="u" type="url" placeholder="Link do vídeo (.m3u8 ou .mp4)" required>
+<select name="t"><option>Canal</option><option>Filme</option></select>
+<input name="c" type="url" placeholder="Link da capa (opcional)">
+<button class="main">Salvar</button> <button type="button" id="x">Cancelar</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id),KEY='sala';
+let items=[{n:'Big Buck Bunny (demonstração)',u:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',t:'Filme'}],tab='Todos',hls,edit=-1;
+try{items=JSON.parse(localStorage.getItem(KEY))||items}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){$('now').textContent='Não foi possível salvar neste navegador.'}};
+function el(tag,text,cls,fn){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(fn)e.onclick=fn;return e}
+function play(i){
+ const v=$('v');if(hls)hls.destroy();hls=null;
+ $('now').textContent=i.n;
+ const fail=()=>$('now').textContent='Não deu para tocar "'+i.n+'". Confira se é um link direto de vídeo.';
+ v.onerror=fail;
+ if(/\.m3u8($|\?)/i.test(i.u)&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.on(Hls.Events.ERROR,(_,d)=>d.fatal&&fail());hls.loadSource(i.u);hls.attachMedia(v)}else v.src=i.u;
+ v.play().catch(()=>{});scrollTo({top:0,behavior:'smooth'})}
+function open(k){edit=k;const f=$('f');f.reset();if(k>=0)for(const p of['n','u','t','c'])f[p].value=items[k][p]||(p=='t'?'Canal':'');$('d').showModal()}
+function draw(){
+ $('tabs').replaceChildren(...['Todos','Canal','Filme','Favoritos'].map(t=>{const b=el('button',{Canal:'Canais',Filme:'Filmes'}[t]||t,'',()=>{tab=t;draw()});b.setAttribute('aria-pressed',t==tab);return b}));
+ const q=$('q').value.toLowerCase();
+ const cards=items.map((i,k)=>({i,k})).filter(({i})=>(tab=='Todos'||i.t==tab||tab=='Favoritos'&&i.fav)&&i.n.toLowerCase().includes(q)).map(({i,k})=>{
+  const c=el('div','','item'),cover=el('button',i.c?'':i.n[0].toUpperCase(),'cover',()=>play(i)),a=el('div','','acts');
+  cover.setAttribute('aria-label','Assistir '+i.n);
+  if(i.c)cover.style.backgroundImage='url('+JSON.stringify(i.c)+')';
+  const fav=el('button',i.fav?'★':'☆','',()=>{i.fav=!i.fav;save();draw()});fav.setAttribute('aria-label','Favoritar');
+  a.append(fav,el('button','Editar','',()=>open(k)),el('button','Excluir','',e=>{const b=e.target;if(b.textContent=='Excluir'){b.textContent='Confirmar';return}items.splice(k,1);save();draw()}));
+  c.append(cover,el('p',i.n),a);return c});
+ $('list').replaceChildren(...(cards.length?cards:[el('p','Nada aqui ainda. Toque em "Adicionar link".')]))}
+$('add').onclick=()=>open(-1);$('x').onclick=()=>$('d').close();$('q').oninput=draw;
+$('f').onsubmit=()=>{const o=Object.fromEntries(new FormData($('f')));if(edit>=0)Object.assign(items[edit],o);else items.push(o);save();draw()};
+draw();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
