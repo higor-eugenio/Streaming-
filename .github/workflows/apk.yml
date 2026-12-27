@@ -18,7 +18,7 @@ jobs:
       - name: Montar projeto Android
         run: |
           mkdir -p build/www
-          cp index.html manifest.webmanifest sw.js icon.svg icon-*.png build/www/
+          cp index.html manifest.webmanifest sw.js m3u.js icon.svg icon-*.png build/www/
           cd build
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
