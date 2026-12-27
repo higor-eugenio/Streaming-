@@ -1,66 +1,97 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#14213d"><title>Minha Sala</title>
+<meta name="theme-color" content="#120c22"><title>Minha Sala</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#14213d;--card:#1f3158;--text:#f4f7ff;--soft:#a9b7d6;--on:#ffd166}
+:root{color-scheme:dark;--bg:#120c22;--card:#221a3b;--text:#f6f3ff;--soft:#a99fc6;--hot:#ff6b5e}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top) 16px calc(32px + env(safe-area-inset-bottom));max-width:1100px;margin:auto}
-h1{font-size:2rem;padding:20px 0 12px;letter-spacing:-.02em}
-button,input,select{font:inherit;border:0;border-radius:10px;padding:11px 14px;background:var(--card);color:var(--text)}
-button{cursor:pointer}.main{background:var(--on);color:#14213d;font-weight:700}
-:focus-visible{outline:3px solid var(--on)}
-video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px}
-#now{padding:8px 0;color:var(--soft);min-height:40px}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.bar input{flex:1;min-width:160px}
-[aria-pressed=true]{background:var(--text);color:var(--bg)}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:8px}
-.item{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.cover{aspect-ratio:16/10;border-radius:0;font-size:2.4rem;font-weight:800;background:#2c4475;background-size:cover;background-position:center}
-.item p{padding:8px 10px 0;overflow-wrap:anywhere}.acts{display:flex;justify-content:space-between}
-.acts button{background:none;color:var(--soft)}
-dialog{background:var(--bg);color:var(--text);border:1px solid var(--card);border-radius:16px;width:min(420px,92vw);margin:auto;padding:20px}
-dialog input,dialog select{width:100%;margin-bottom:10px}
+body{background:var(--bg);color:var(--text);font:15px/1.4 'Bricolage Grotesque',system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(90px + env(safe-area-inset-bottom))}
+main,header,#hero{max-width:1200px;margin:auto;padding:0 16px}
+header{display:flex;gap:10px;align-items:center;padding-block:14px}
+header b{font-size:1.4rem;font-weight:800;margin-right:auto;white-space:nowrap}
+button,input{font:inherit;color:inherit;border:0;border-radius:99px;padding:10px 16px;background:var(--card);cursor:pointer}
+.hot{background:var(--hot);color:#1b0b14;font-weight:800}
+:focus-visible{outline:3px solid var(--hot)}
+#q{width:100%}
+#hero>div{min-height:210px;border-radius:24px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;align-items:flex-start;background:radial-gradient(circle at 85% 15%,#ff6b5e 0,#8b3fd1 35%,#2a1c55 75%)}
+#hero h1{font-size:clamp(1.6rem,6vw,3rem);font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+h2{display:flex;justify-content:space-between;align-items:center;font-size:1.15rem;margin:24px 0 10px}
+h2 button{background:none;color:var(--soft);font-size:.9rem}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.card{flex:0 0 150px;scroll-snap-align:start;position:relative;min-width:0}
+.card .pic{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:18px;padding:0;overflow:hidden;font-size:2.4rem;font-weight:800;background:linear-gradient(150deg,#3b2b6b,#221a3b)}
+.card:not(.Canal) .pic{aspect-ratio:2/3}
+.pic img{grid-area:1/1;width:100%;height:100%;object-fit:cover}.Canal img{object-fit:contain;padding:14px}
+.pic span{grid-area:1/1}
+.card p{margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fav{position:absolute;top:6px;right:6px;padding:4px 10px;background:#120c22cc}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:2px;padding:10px 6px calc(10px + env(safe-area-inset-bottom));background:#1a1230f2}
+nav button{background:none;color:var(--soft);padding:9px 11px}nav [aria-pressed=true]{background:var(--text);color:var(--bg)}
+dialog{color:var(--text);background:var(--bg);border:1px solid var(--card);border-radius:24px;padding:20px;width:min(440px,94vw);margin:auto}
+dialog input{width:100%;margin-bottom:10px}
+#pd{width:min(960px,100vw);padding:12px}video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#msg{color:var(--soft);margin-top:10px}
 </style></head><body>
-<h1>Minha Sala</h1>
-<video id="v" controls playsinline></video>
-<p id="now">Escolha um item para assistir.</p>
-<div class="bar"><input id="q" placeholder="Buscar" aria-label="Buscar"><button class="main" id="add">Adicionar link</button></div>
-<div class="bar" id="tabs"></div><div id="list"></div>
-<dialog id="d"><form method="dialog" id="f">
-<input name="n" placeholder="Nome" required>
-<input name="u" type="url" placeholder="Link do vídeo (.m3u8 ou .mp4)" required>
-<select name="t"><option>Canal</option><option>Filme</option></select>
-<input name="c" type="url" placeholder="Link da capa (opcional)">
-<button class="main">Salvar</button> <button type="button" id="x">Cancelar</button></form></dialog>
+<header><b>Minha Sala</b><button id="clear">Limpar</button><button class="hot" id="add">Adicionar</button></header>
+<main><input id="q" placeholder="Buscar canal, filme ou série" aria-label="Buscar"></main>
+<div id="hero" style="margin-top:14px"></div><main id="out"></main>
+<nav id="nav"></nav>
+<dialog id="ad"><h2>Adicionar lista ou link</h2>
+<input id="url" type="url" placeholder="Endereço da lista M3U ou do vídeo">
+<input id="name" placeholder="Nome (só para link único)">
+<div class="row"><button class="hot" id="go">Carregar</button><button id="pick">Abrir arquivo M3U</button><button class="close">Fechar</button></div>
+<input id="file" type="file" accept=".m3u,.m3u8,audio/*,text/*" hidden><p id="msg"></p></dialog>
+<dialog id="pd"><h2 id="title"></h2><video id="v" controls playsinline></video><p id="err" style="color:var(--soft)"></p>
+<div class="row"><button id="type"></button><button class="close">Fechar</button></div></dialog>
+<script src="m3u.js"></script>
 <script>
-const $=id=>document.getElementById(id),KEY='sala';
-let items=[{n:'Big Buck Bunny (demonstração)',u:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',t:'Filme'}],tab='Todos',hls,edit=-1;
-try{items=JSON.parse(localStorage.getItem(KEY))||items}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){$('now').textContent='Não foi possível salvar neste navegador.'}};
-function el(tag,text,cls,fn){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(fn)e.onclick=fn;return e}
-function play(i){
- const v=$('v');if(hls)hls.destroy();hls=null;
- $('now').textContent=i.n;
- const fail=()=>$('now').textContent='Não deu para tocar "'+i.n+'". Confira se é um link direto de vídeo.';
- v.onerror=fail;
- if(/\.m3u8($|\?)/i.test(i.u)&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.on(Hls.Events.ERROR,(_,d)=>d.fatal&&fail());hls.loadSource(i.u);hls.attachMedia(v)}else v.src=i.u;
- v.play().catch(()=>{});scrollTo({top:0,behavior:'smooth'})}
-function open(k){edit=k;const f=$('f');f.reset();if(k>=0)for(const p of['n','u','t','c'])f[p].value=items[k][p]||(p=='t'?'Canal':'');$('d').showModal()}
+const $=id=>document.getElementById(id),TYPES=['Canal','Filme','Série'];
+let items=[],tab='Início',group='',limit=60,hls,cur,db;
+function el(t,text,cls,fn){const e=document.createElement(t);e.textContent=text;if(cls)e.className=cls;if(fn)e.onclick=fn;return e}
+const store=m=>db.transaction('s',m).objectStore('s');
+const save=()=>{try{store('readwrite').put(items,'items')}catch(e){}};
+function load(){const r=indexedDB.open('sala',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onerror=draw;
+r.onsuccess=()=>{db=r.result;const g=store('readonly').get('items');g.onsuccess=()=>{items=g.result||old();draw()}}}
+function old(){try{return(JSON.parse(localStorage.getItem('sala'))||[]).map(i=>({...i,g:'Meus links'}))}catch(e){return[]}}
+function merge(list){const seen=new Set(items.map(i=>i.u));const n=list.filter(i=>!seen.has(i.u)&&seen.add(i.u));items=items.concat(n);save();draw();
+const c=t=>n.filter(i=>i.t==t).length;$('msg').textContent=`${n.length} itens novos: ${c('Canal')} canais, ${c('Filme')} filmes, ${c('Série')} episódios.`}
+function card(i){const d=el('div','','card '+i.t),b=el('button','','pic',()=>play(i));b.setAttribute('aria-label','Assistir '+i.n);
+b.append(el('span',i.n[0]||'?'));if(i.c){const m=new Image();m.loading='lazy';m.alt='';m.onload=()=>b.firstChild.tagName=='SPAN'&&b.firstChild.remove();m.onerror=()=>m.remove();m.src=i.c;b.append(m)}
+const f=el('button',i.fav?'★':'☆','fav',()=>{i.fav=!i.fav;save();draw()});f.setAttribute('aria-label','Favoritar');d.append(b,f,el('p',i.n));return d}
 function draw(){
- $('tabs').replaceChildren(...['Todos','Canal','Filme','Favoritos'].map(t=>{const b=el('button',{Canal:'Canais',Filme:'Filmes'}[t]||t,'',()=>{tab=t;draw()});b.setAttribute('aria-pressed',t==tab);return b}));
- const q=$('q').value.toLowerCase();
- const cards=items.map((i,k)=>({i,k})).filter(({i})=>(tab=='Todos'||i.t==tab||tab=='Favoritos'&&i.fav)&&i.n.toLowerCase().includes(q)).map(({i,k})=>{
-  const c=el('div','','item'),cover=el('button',i.c?'':i.n[0].toUpperCase(),'cover',()=>play(i)),a=el('div','','acts');
-  cover.setAttribute('aria-label','Assistir '+i.n);
-  if(i.c)cover.style.backgroundImage='url('+JSON.stringify(i.c)+')';
-  const fav=el('button',i.fav?'★':'☆','',()=>{i.fav=!i.fav;save();draw()});fav.setAttribute('aria-label','Favoritar');
-  a.append(fav,el('button','Editar','',()=>open(k)),el('button','Excluir','',e=>{const b=e.target;if(b.textContent=='Excluir'){b.textContent='Confirmar';return}items.splice(k,1);save();draw()}));
-  c.append(cover,el('p',i.n),a);return c});
- $('list').replaceChildren(...(cards.length?cards:[el('p','Nada aqui ainda. Toque em "Adicionar link".')]))}
-$('add').onclick=()=>open(-1);$('x').onclick=()=>$('d').close();$('q').oninput=draw;
-$('f').onsubmit=()=>{const o=Object.fromEntries(new FormData($('f')));if(edit>=0)Object.assign(items[edit],o);else items.push(o);save();draw()};
-draw();
+$('nav').replaceChildren(...['Início','Canal','Filme','Série','Favoritos'].map(t=>{const b=el('button',{Canal:'Canais',Filme:'Filmes','Série':'Séries'}[t]||t,'',()=>{tab=t;group='';limit=60;draw();scrollTo(0,0)});b.setAttribute('aria-pressed',t==tab);return b}));
+const q=$('q').value.toLowerCase();
+const list=items.filter(i=>(tab=='Início'||tab==i.t||tab=='Favoritos'&&i.fav)&&(!group||i.g==group)&&i.n.toLowerCase().includes(q));
+const h=el('div',''),first=list[0];
+h.append(el('h1',first?first.n:'Sua sala está vazia'),el('p',first?first.g:'Adicione uma lista M3U ou um link para começar.'),el('button',first?'Assistir':'Adicionar','hot',()=>first?play(first):$('ad').showModal()));
+$('hero').replaceChildren(...(q||group?[]:[h]));
+const out=[];
+if(q||group||tab=='Favoritos'){const g=el('div','','grid');g.append(...list.slice(0,limit).map(card));
+const t=el('h2',group||`${list.length} resultados`);if(group)t.append(el('button','Voltar','',()=>{group='';draw()}));out.push(t,g);
+if(list.length>limit)out.push(el('button','Mostrar mais','',()=>{limit+=60;draw()}))}
+else{const gs=new Map();for(const i of list){if(!gs.has(i.g))gs.set(i.g,[]);gs.get(i.g).push(i)}
+for(const[name,a]of[...gs].slice(0,limit/3)){const t=el('h2',name),r=el('div','','rail');t.append(el('button',`Ver tudo (${a.length})`,'',()=>{group=name;limit=60;draw();scrollTo(0,0)}));r.append(...a.slice(0,15).map(card));out.push(t,r)}
+if(gs.size>limit/3)out.push(el('button','Mostrar mais categorias','',()=>{limit+=60;draw()}))}
+$('out').replaceChildren(...out)}
+function play(i){cur=i;const v=$('v');$('title').textContent=i.n;$('err').textContent='';$('type').textContent='Tipo: '+i.t+' (trocar)';$('pd').showModal();
+const fail=()=>$('err').textContent='Não deu para tocar. O link pode estar fora do ar, bloqueado ou em formato não suportado.';v.onerror=fail;
+if(/\.m3u8($|\?)/i.test(i.u)&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.on(Hls.Events.ERROR,(_,d)=>d.fatal&&fail());hls.loadSource(i.u);hls.attachMedia(v)}else v.src=i.u;v.play().catch(()=>{})}
+$('pd').onclose=()=>{if(hls)hls.destroy();hls=null;$('v').removeAttribute('src');$('v').load();draw()};
+$('type').onclick=()=>{cur.t=TYPES[(TYPES.indexOf(cur.t)+1)%3];$('type').textContent='Tipo: '+cur.t+' (trocar)';save()};
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('add').onclick=()=>{$('msg').textContent='';$('ad').showModal()};$('q').oninput=()=>{limit=60;draw()};
+$('clear').onclick=e=>{const b=e.target;if(b.textContent=='Limpar'){b.textContent='Apagar tudo?';setTimeout(()=>b.textContent='Limpar',3000);return}items=[];group='';save();draw();b.textContent='Limpar'};
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(f){const l=parseM3U(await f.text());l.length?merge(l):$('msg').textContent='Não achei itens nesse arquivo.'}e.target.value=''};
+$('go').onclick=async()=>{const u=$('url').value.trim(),m=$('msg');if(!/^https?:/i.test(u))return m.textContent='Cole um endereço que comece com http.';
+if(/\.(mp4|webm)($|\?)/i.test(u)||$('name').value)return merge([{n:$('name').value||'Meu vídeo',u,c:'',g:'Meus links',t:guess($('name').value,'',u)}]);
+m.textContent='Carregando…';try{const r=await fetch(u);if(!r.ok)throw 0;const x=await r.text();
+if(x.includes('#EXT-X-'))return merge([{n:'Canal ao vivo',u,c:'',g:'Meus links',t:'Canal'}]);
+const l=parseM3U(x);l.length?merge(l):m.textContent='Não achei itens nessa lista.'}catch(e){m.textContent='O servidor não deixou baixar a lista. Baixe o arquivo e use "Abrir arquivo M3U".'}};
+load();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
